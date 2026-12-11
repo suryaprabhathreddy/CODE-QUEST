@@ -1,86 +1,1653 @@
-.java-course-layout {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 24px;
-  max-width: 1450px;
-  margin: 0 auto;
-  padding: 24px;
-  align-items: start;
+
+/* ==========================================================
+   CODEQUEST — JAVA FUNDAMENTALS
+   Complete stylesheet
+   ========================================================== */
+
+/* GENERAL */
+
+.java-fundamentals-screen .cq-embedded-lesson {
+  min-width: 0;
 }
 
-.java-sidebar {
-  background: #14192b;
-  border: 1px solid #303752;
-  border-radius: 16px;
-  padding: 18px 12px;
-  position: sticky;
-  top: 20px;
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
+.java-fundamentals-screen .intro-section {
+  margin-top: 30px;
 }
 
-.java-sidebar h3 {
-  color: #e9e4ff;
-  font-size: 17px;
-  padding: 8px 12px 18px;
-  margin: 0;
-}
-
-.java-sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.java-sidebar-item {
-  width: 100%;
+.java-fundamentals-screen .intro-flow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
-  padding: 13px 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  color: #aeb9d4;
-  font-size: 13px;
+  margin: 22px 0;
+}
+
+.java-fundamentals-screen .intro-code pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.java-fundamentals-screen .intro-output pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.java-fundamentals-screen .java-explanation-list {
+  padding-left: 24px;
+  line-height: 1.9;
+  color: #cbd5e1;
+}
+
+.java-fundamentals-screen .java-explanation-list li {
+  margin-bottom: 10px;
+}
+
+.java-fundamentals-screen .java-simulation-note {
+  font-size: 12px;
+  color: #9aa6c3;
+  margin-top: 14px;
+}
+
+/* QUIZ */
+
+.java-fundamentals-screen .java-quiz-options {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.java-fundamentals-screen .java-quiz-option {
   text-align: left;
+  padding: 16px 18px;
+  border: 1px solid #384264;
+  border-radius: 12px;
+  background: #161d33;
+  color: #e5e9fa;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  font: inherit;
 }
 
-.java-sidebar-item span {
-  color: #8b79bd;
-  font-size: 11px;
+.java-fundamentals-screen .java-quiz-option span {
+  color: #a78bfa;
   font-weight: 700;
+  margin-right: 10px;
 }
 
-.java-sidebar-item:hover {
-  background: #222842;
-  color: #fff;
+.java-fundamentals-screen .java-quiz-option.selected {
+  border-color: #a78bfa;
+  background: #292449;
 }
 
-.java-sidebar-item.active {
-  background: #392956;
-  border-color: #8061c7;
-  color: #fff;
-  font-weight: 700;
+.java-fundamentals-screen .java-quiz-option.correct {
+  border-color: #22c55e;
+  background: #133d30;
 }
 
-.java-main-content {
-  width: 100%;
+.java-fundamentals-screen .java-quiz-option.incorrect {
+  border-color: #ef4444;
+  background: #4a222a;
+}
+
+.java-fundamentals-screen .java-quiz-feedback {
+  margin: 18px 0;
+  padding: 15px;
+  border-radius: 12px;
+  background: #222b42;
+}
+
+.java-fundamentals-screen .java-quiz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.java-fundamentals-screen .java-quiz-score {
+  border-color: #a78bfa;
+}
+
+/* INPUT AND OUTPUT */
+
+.java-fundamentals-screen .java-io-compare,
+.java-fundamentals-screen .java-io-snippets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.java-fundamentals-screen .java-io-compare > div,
+.java-fundamentals-screen .java-io-snippets > div {
+  padding: 15px;
+  border: 1px solid #384264;
+  border-radius: 12px;
+  background: #171e34;
   min-width: 0;
-  max-width: none;
+}
+
+.java-fundamentals-screen .java-io-compare code,
+.java-fundamentals-screen .java-io-snippets code {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+  color: #c4b5fd;
+}
+
+.java-fundamentals-screen .java-io-compare small {
+  display: block;
+  margin-top: 12px;
+  color: #aebbd4;
+}
+
+.java-fundamentals-screen .java-io-methods {
+  border: 1px solid #384264;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.java-fundamentals-screen .java-io-methods > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 12px 16px;
+  gap: 12px;
+  border-bottom: 1px solid #303953;
+}
+
+.java-fundamentals-screen .java-io-methods > div:last-child {
+  border-bottom: 0;
+}
+
+.java-fundamentals-screen .java-io-flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.java-fundamentals-screen .java-io-flow-box {
+  flex: 1;
+  min-width: 90px;
+  max-width: 240px;
+  padding: 14px 12px;
+  border: 1px solid #465074;
+  background: #171e34;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  transition: transform .22s, background .22s;
+  overflow-wrap: anywhere;
+}
+
+.java-fundamentals-screen .java-io-flow-box small {
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: #aebbd4;
+}
+
+.java-fundamentals-screen .java-io-flow-box strong {
+  font-size: 13px;
+}
+
+.java-fundamentals-screen .java-io-flow-box.lit {
+  background: #292449;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 2px #a78bfa30;
+  transform: translateY(-3px);
+}
+
+.java-fundamentals-screen .java-io-arrow {
+  align-self: center;
+  color: #a78bfa;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.java-fundamentals-screen .java-io-program {
+  border-top: 1px solid #39425b;
+  padding-top: 30px;
+  margin-top: 30px;
+}
+
+.java-fundamentals-screen .java-io-program h3 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.java-fundamentals-screen .java-io-viz {
+  border: 1px solid #3d4869;
+  border-radius: 16px;
+  background: #11192e;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.java-fundamentals-screen .java-io-viz-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 800;
+  color: #bcb1ff;
+}
+
+.java-fundamentals-screen .java-io-progress {
+  height: 5px;
+  background: #303953;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0 18px;
+}
+
+.java-fundamentals-screen .java-io-progress span {
+  display: block;
+  height: 100%;
+  background: #a78bfa;
+  transition: width .22s;
+}
+
+.java-fundamentals-screen .java-io-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.java-fundamentals-screen .java-io-inputs label {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #d9d9f5;
+}
+
+.java-fundamentals-screen .java-io-inputs input {
+  width: 100%;
+  padding: 12px;
+  background: #10172b;
+  border: 1px solid #4b5578;
+  color: #fff;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.java-fundamentals-screen .java-io-error {
+  color: #fca5a5;
+}
+
+.java-fundamentals-screen .java-io-viz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.java-fundamentals-screen .java-io-code {
+  background: #0a1021;
+  border: 1px solid #343d5c;
+  border-radius: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.java-fundamentals-screen .java-io-code-head {
+  display: flex;
+  justify-content: space-between;
+  background: #202840;
+  padding: 13px 16px;
+  font-size: 12px;
+  color: #b9c6df;
+}
+
+.java-fundamentals-screen .java-io-code-line {
+  display: flex;
+  gap: 12px;
+  padding: 4px 12px;
+  white-space: pre;
+  min-width: max-content;
+  border-left: 3px solid transparent;
+}
+
+.java-fundamentals-screen .java-io-code-line.active {
+  background: #332b55;
+  border-left-color: #a78bfa;
+  animation: javaIOPulse .35s ease-out;
+}
+
+.java-fundamentals-screen .java-io-code-line code {
+  font-size: 12px;
+  color: #dbeafe;
+}
+
+.java-fundamentals-screen .java-io-line-number {
+  min-width: 18px;
+  text-align: right;
+  color: #7281a5;
+  font-size: 11px;
+}
+
+.java-fundamentals-screen .java-io-stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.java-fundamentals-screen .java-io-current {
+  padding: 16px;
+  border-radius: 12px;
+  background: #202940;
+  border: 1px solid #414b69;
+}
+
+.java-fundamentals-screen .java-io-current small {
+  color: #a78bfa;
+  font-weight: 800;
+}
+
+.java-fundamentals-screen .java-io-current h3 {
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.java-fundamentals-screen .java-io-current p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.java-fundamentals-screen .java-io-variables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  gap: 9px;
+}
+
+.java-fundamentals-screen .java-io-variable {
+  padding: 12px;
+  border: 1px solid #3e4968;
+  background: #172037;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.java-fundamentals-screen .java-io-variable.filled {
+  border-color: #a78bfa;
+  background: #292449;
+  animation: javaIOPulse .4s ease-out;
+}
+
+.java-fundamentals-screen .java-io-variable small {
+  color: #aab8d5;
+}
+
+.java-fundamentals-screen .java-io-variable strong {
+  font-size: 17px;
+}
+
+.java-fundamentals-screen .java-io-equation {
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: #292449;
+  color: #e9d5ff;
+  font-weight: 800;
+}
+
+.java-fundamentals-screen .java-io-terminal {
+  border: 1px solid #384363;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #080f20;
+  margin-top: 12px;
+}
+
+.java-fundamentals-screen .java-io-terminal > div {
+  background: #1e2940;
+  padding: 10px 14px;
+  color: #aab8d5;
+  font-size: 11px;
+}
+
+.java-fundamentals-screen .java-io-terminal pre {
+  margin: 0;
+  padding: 15px;
+  min-height: 64px;
+  white-space: pre-wrap;
+  color: #b8f7d0;
+}
+
+.java-fundamentals-screen .java-io-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.java-fundamentals-screen .java-io-note {
+  display: block;
+  color: #aab8d5;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.java-fundamentals-screen .java-io-mistakes {
+  display: grid;
+  gap: 16px;
+}
+
+.java-fundamentals-screen .java-io-mistake {
+  border: 1px solid #384363;
+  border-radius: 12px;
+  padding: 16px;
+  background: #151d32;
+}
+
+.java-fundamentals-screen .java-io-wrong,
+.java-fundamentals-screen .java-io-fix {
+  border-radius: 9px;
+  padding: 12px;
+  margin: 12px 0;
+  background: #321e2a;
+}
+
+.java-fundamentals-screen .java-io-fix {
+  background: #16372d;
+}
+
+.java-fundamentals-screen .java-io-wrong small {
+  color: #fca5a5;
+}
+
+.java-fundamentals-screen .java-io-fix small {
+  color: #86efac;
+}
+
+/* VARIABLES AND DATA TYPES */
+
+.java-fundamentals-screen .jv-lesson {
+  min-width: 0;
+}
+
+.jv-lesson p {
+  line-height: 1.7;
+}
+
+.jv-tokens,
+.jv-tabs,
+.jv-chars,
+.jv-types,
+.jv-boxes,
+.jv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.jv-tokens button,
+.jv-tabs button,
+.jv-chars button,
+.jv-types button {
+  border: 1px solid #445071;
+  background: #171f37;
+  color: #dfe8ff;
+  border-radius: 10px;
+  padding: 12px 15px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.jv-tokens .selected,
+.jv-tabs .selected,
+.jv-chars .selected,
+.jv-types .selected {
+  border-color: #a78bfa;
+  background: #342957;
+  box-shadow: 0 0 0 2px #a78bfa33;
+}
+
+.jv-chars button,
+.jv-types button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 55px;
+}
+
+.jv-chars small,
+.jv-types small {
+  color: #aebad4;
+}
+
+.jv-explain {
+  border: 1px solid #414c6b;
+  background: #202940;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.jv-explain small,
+.jv-viz-head,
+.jv-mistake small {
+  color: #bcb1ff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.jv-explain h3 {
+  margin: 8px 0;
+}
+
+.jv-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+}
+
+.jv-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #465272;
+  background: #151e34;
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jv-box small {
+  color: #aab9d4;
+}
+
+.jv-box strong {
+  font-size: 18px;
+}
+
+.jv-box.jv-filled {
+  border-color: #a78bfa;
+  background: #2c2549;
+  animation: jv-pop .3s ease-out;
+}
+
+.jv-footnote {
+  font-size: 12px;
+  color: #aab8d5;
+}
+
+.jv-type-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  background: #151e34;
+  border: 1px solid #414b6c;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+
+.jv-type-detail > div:first-child:not(.jv-box) {
+  flex: 2;
+  min-width: 180px;
+}
+
+.jv-type-detail > .jv-box {
+  flex: 1;
+  min-width: 125px;
+}
+
+.jv-type-detail pre,
+.jv-snippet {
+  padding: 15px;
+  background: #0b1224;
+  color: #c4b5fd;
+  border-radius: 10px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.jv-convert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.jv-convert > .jv-box {
+  flex: 1;
+}
+
+.jv-convert > b {
+  color: #a78bfa;
+}
+
+.jv-viz {
+  border: 1px solid #3d4869;
+  border-radius: 16px;
+  background: #11192e;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.jv-viz-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jv-meter {
+  height: 5px;
+  background: #303953;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+
+.jv-meter span {
+  display: block;
+  height: 100%;
+  background: #a78bfa;
+  transition: width .2s;
+}
+
+.jv-viz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 15px;
+}
+
+.jv-code {
+  background: #0a1021;
+  border: 1px solid #343d5c;
+  border-radius: 12px;
+  overflow: auto;
+}
+
+.jv-code-head {
+  display: flex;
+  justify-content: space-between;
+  background: #202840;
+  color: #b9c6df;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.jv-code-line {
+  display: flex;
+  gap: 12px;
+  padding: 5px 12px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+  min-width: max-content;
+}
+
+.jv-code-line > span {
+  color: #7182a6;
+  min-width: 20px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.jv-code-line code {
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.jv-code-line.jv-active {
+  background: #332b55;
+  border-left-color: #a78bfa;
+  animation: jv-pop .3s;
+}
+
+.jv-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.jv-stage .jv-boxes {
   margin: 0;
 }
 
-@media (max-width: 850px) {
-  .java-course-layout {
+.jv-stage .jv-explain p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.jv-equation {
+  padding: 14px;
+  text-align: center;
+  border-radius: 10px;
+  background: #332b55;
+  color: #e9d5ff;
+  font-weight: 800;
+}
+
+.jv-console {
+  background: #080f20;
+  border: 1px solid #384363;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.jv-console small {
+  display: block;
+  background: #1e2940;
+  padding: 10px;
+  color: #aab8d5;
+}
+
+.jv-console pre {
+  margin: 0;
+  min-height: 65px;
+  padding: 14px;
+  white-space: pre-wrap;
+  color: #b8f7d0;
+}
+
+.jv-controls {
+  justify-content: space-between;
+}
+
+.jv-program {
+  border-top: 1px solid #39425b;
+  margin-top: 28px;
+  padding-top: 28px;
+}
+
+.jv-program details {
+  margin-top: 12px;
+  color: #cbd5e1;
+}
+
+.jv-program details pre {
+  background: #0a1021;
+  border-radius: 10px;
+  padding: 14px;
+  white-space: pre-wrap;
+}
+
+.jv-mistakes {
+  display: grid;
+  gap: 14px;
+}
+
+.jv-mistake {
+  background: #151d32;
+  border: 1px solid #384363;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.jv-mistake pre {
+  padding: 12px;
+  border-radius: 9px;
+  background: #321e2a;
+  white-space: pre-wrap;
+}
+
+.jv-fix {
+  background: #16372d;
+  border-radius: 9px;
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.jv-fix pre {
+  background: #0e2920;
+}
+
+.jv-fix small {
+  color: #86efac;
+}
+
+/* OPERATORS */
+
+.java-fundamentals-screen .jo-box-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.java-fundamentals-screen .jo-box {
+  flex: 1;
+  min-width: 100px;
+  padding: 16px;
+  background: #172039;
+  border: 1px solid #405072;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.java-fundamentals-screen .jo-box small {
+  color: #abb8d4;
+}
+
+.java-fundamentals-screen .jo-box strong {
+  font-size: 20px;
+  color: #f1efff;
+}
+
+.java-fundamentals-screen .jo-box.jo-active {
+  background: #30264e;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 2px #a78bfa22;
+}
+
+.java-fundamentals-screen .jo-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.java-fundamentals-screen .jo-choice button {
+  font: inherit;
+  color: #e9e5ff;
+  background: #172039;
+  border: 1px solid #455378;
+  border-radius: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.java-fundamentals-screen .jo-choice button.selected,
+.java-fundamentals-screen .jo-choice button:hover {
+  background: #392858;
+  border-color: #a78bfa;
+}
+
+.java-fundamentals-screen .jo-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.java-fundamentals-screen .jo-inputs label {
+  flex: 1;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #bfcbe2;
+}
+
+.java-fundamentals-screen .jo-inputs input {
+  font: inherit;
+  background: #0e172c;
+  color: white;
+  border: 1px solid #47577d;
+  border-radius: 9px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.java-fundamentals-screen .jo-note {
+  background: #202942;
+  border: 1px solid #3d4b6a;
+  border-radius: 10px;
+  padding: 13px;
+  line-height: 1.6;
+}
+
+.java-fundamentals-screen .jo-truth {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+
+.java-fundamentals-screen .jo-truth th,
+.java-fundamentals-screen .jo-truth td {
+  padding: 11px;
+  border-bottom: 1px solid #394563;
+  text-align: center;
+}
+
+.java-fundamentals-screen .jo-truth tr.active {
+  background: #30264e;
+}
+
+.java-fundamentals-screen .jo-bits {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.java-fundamentals-screen .jo-bits > div {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.java-fundamentals-screen .jo-bits code {
+  display: flex;
+  gap: 4px;
+}
+
+.java-fundamentals-screen .jo-bits code span {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px;
+  border: 1px solid #465373;
+  background: #141e35;
+  border-radius: 6px;
+}
+
+.java-fundamentals-screen .jo-bits code span.active {
+  background: #6843a4;
+  border-color: #c4b5fd;
+}
+
+.java-fundamentals-screen .jo-program {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #394563;
+}
+
+.java-fundamentals-screen .jo-simulator {
+  background: #10192f;
+  border: 1px solid #435173;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.java-fundamentals-screen .jo-sim-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #bdb1ff;
+  font-size: 12px;
+}
+
+.java-fundamentals-screen .jo-progress {
+  height: 6px;
+  background: #313c5a;
+  border-radius: 99px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+
+.java-fundamentals-screen .jo-progress span {
+  display: block;
+  height: 100%;
+  background: #9863f2;
+  transition: width .25s;
+}
+
+.java-fundamentals-screen .jo-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.java-fundamentals-screen .jo-code {
+  background: #080f20;
+  border: 1px solid #364464;
+  border-radius: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.java-fundamentals-screen .jo-code-header {
+  display: flex;
+  justify-content: space-between;
+  background: #202b44;
+  color: #c1cbe1;
+  padding: 13px 15px;
+  font-size: 12px;
+}
+
+.java-fundamentals-screen .jo-code-line {
+  display: flex;
+  gap: 12px;
+  white-space: pre;
+  min-width: max-content;
+  padding: 5px 12px;
+  border-left: 3px solid transparent;
+}
+
+.java-fundamentals-screen .jo-code-line span {
+  color: #8496bb;
+  min-width: 20px;
+  text-align: right;
+}
+
+.java-fundamentals-screen .jo-code-line code {
+  color: #e0e9ff;
+  font-size: 12px;
+}
+
+.java-fundamentals-screen .jo-code-active {
+  background: #32264d;
+  border-left-color: #aa83fa;
+}
+
+.java-fundamentals-screen .jo-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.java-fundamentals-screen .jo-explain {
+  padding: 15px;
+  border: 1px solid #455374;
+  border-radius: 12px;
+  background: #202a43;
+}
+
+.java-fundamentals-screen .jo-explain small {
+  font-weight: 800;
+  color: #bdb1ff;
+}
+
+.java-fundamentals-screen .jo-explain h4 {
+  margin: 12px 0;
+}
+
+.java-fundamentals-screen .jo-explain p {
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.java-fundamentals-screen .jo-result {
+  background: #30264e;
+  border: 1px solid #a78bfa;
+  border-radius: 10px;
+  padding: 15px;
+  color: #f1e9ff;
+  font-weight: 700;
+  animation: jo-pop .25s ease-out;
+}
+
+.java-fundamentals-screen .jo-terminal {
+  background: #080f20;
+  border: 1px solid #3b496a;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.java-fundamentals-screen .jo-terminal small {
+  display: block;
+  padding: 10px 14px;
+  background: #202b44;
+  color: #b8c8df;
+}
+
+.java-fundamentals-screen .jo-terminal pre {
+  margin: 0;
+  padding: 15px;
+  white-space: pre-wrap;
+  min-height: 55px;
+  color: #a9f4cc;
+}
+
+.java-fundamentals-screen .jo-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.java-fundamentals-screen .jo-mistakes {
+  display: grid;
+  gap: 15px;
+}
+
+.java-fundamentals-screen .jo-mistake {
+  background: #161f36;
+  border: 1px solid #415071;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.java-fundamentals-screen .jo-mistake pre {
+  white-space: pre-wrap;
+  padding: 12px;
+  background: #39232e;
+  border-radius: 9px;
+}
+
+.java-fundamentals-screen .jo-fix {
+  background: #17382d;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 14px;
+}
+
+.java-fundamentals-screen .jo-fix pre {
+  background: #112d26;
+}
+
+/* CONDITIONAL STATEMENTS */
+
+.java-fundamentals-screen .jc-lesson .intro-section {
+  margin-top: 26px;
+}
+
+.java-fundamentals-screen .jc-lesson p {
+  line-height: 1.7;
+}
+
+.java-fundamentals-screen .jc-snippet {
+  padding: 16px;
+  background: #0a1124;
+  border: 1px solid #35415e;
+  border-radius: 11px;
+  color: #dce8ff;
+  overflow: auto;
+  font-size: 13px;
+  white-space: pre;
+}
+
+.java-fundamentals-screen .jc-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.java-fundamentals-screen .jc-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 135px;
+  flex: 1;
+  color: #c8d2e7;
+  font-size: 13px;
+}
+
+.java-fundamentals-screen .jc-inputs input {
+  font: inherit;
+  color: #fff;
+  background: #10182c;
+  border: 1px solid #4a587a;
+  border-radius: 9px;
+  padding: 12px;
+  width: 100%;
+}
+
+.java-fundamentals-screen .jc-inputs input:focus {
+  outline: 2px solid #a78bfa;
+}
+
+.java-fundamentals-screen .jc-choice {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.java-fundamentals-screen .jc-choice button,
+.java-fundamentals-screen .jc-toggle {
+  font: inherit;
+  color: #e5e5fc;
+  background: #172039;
+  border: 1px solid #465477;
+  border-radius: 10px;
+  padding: 12px 17px;
+  cursor: pointer;
+}
+
+.java-fundamentals-screen .jc-choice button.selected,
+.java-fundamentals-screen .jc-toggle.active {
+  background: #362850;
+  border-color: #a78bfa;
+}
+
+/* DECISION FLOWCHART */
+
+.java-fundamentals-screen .jc-flow {
+  text-align: center;
+  max-width: 650px;
+  margin: 22px auto;
+}
+
+.java-fundamentals-screen .jc-flow-start {
+  margin: 0 auto 20px;
+  background: #19243c;
+  border: 1px solid #475579;
+  border-radius: 10px;
+  padding: 10px;
+  width: 130px;
+}
+
+.java-fundamentals-screen .jc-diamond {
+  width: 160px;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  transform: rotate(45deg);
+  border: 2px solid #a78bfa;
+  background: #2d244b;
+  border-radius: 12px;
+  font-weight: 700;
+  position: relative;
+}
+
+.java-fundamentals-screen .jc-diamond span {
+  display: block;
+  transform: rotate(-45deg);
+  font-size: 15px;
+  color: #fff;
+}
+
+.java-fundamentals-screen .jc-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 9px;
+}
+
+.java-fundamentals-screen .jc-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #182239;
+  border: 1px solid #455271;
+  border-radius: 11px;
+  padding: 13px;
+  transition: background .2s, border-color .2s, opacity .2s;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.java-fundamentals-screen .jc-branch span {
+  font-size: 12px;
+  color: #b8c7df;
+}
+
+.java-fundamentals-screen .jc-branch strong {
+  font-size: 15px;
+}
+
+.java-fundamentals-screen .jc-branch.taken {
+  background: #163a30;
+  border-color: #22c55e;
+  animation: jc-flash .35s ease-out;
+}
+
+.java-fundamentals-screen .jc-branch.false {
+  background: #39242d;
+  border-color: #d56c6c;
+}
+
+.java-fundamentals-screen .jc-branch.skipped {
+  opacity: .4;
+  border-style: dashed;
+}
+
+.java-fundamentals-screen .jc-branch.current {
+  background: #332951;
+  border-color: #a78bfa;
+}
+
+/* EXECUTION SIMULATOR */
+
+.java-fundamentals-screen .jc-sim {
+  background: #10192e;
+  border: 1px solid #415073;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.java-fundamentals-screen .jc-sim-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #bdb1ff;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.java-fundamentals-screen .jc-meter {
+  height: 5px;
+  border-radius: 99px;
+  background: #313d5a;
+  margin: 14px 0 18px;
+  overflow: hidden;
+}
+
+.java-fundamentals-screen .jc-meter span {
+  display: block;
+  height: 100%;
+  background: #9863f2;
+  transition: width .2s;
+}
+
+.java-fundamentals-screen .jc-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.java-fundamentals-screen .jc-code {
+  background: #080f20;
+  border: 1px solid #344361;
+  border-radius: 12px;
+  overflow-x: auto;
+  min-width: 0;
+  padding-bottom: 12px;
+}
+
+.java-fundamentals-screen .jc-code-head {
+  display: flex;
+  justify-content: space-between;
+  background: #202a43;
+  color: #c4cce2;
+  padding: 12px 15px;
+  font-size: 12px;
+}
+
+.java-fundamentals-screen .jc-code-line {
+  display: flex;
+  gap: 12px;
+  white-space: pre;
+  min-width: max-content;
+  border-left: 3px solid transparent;
+  padding: 5px 12px;
+}
+
+.java-fundamentals-screen .jc-code-line > span {
+  color: #8194b7;
+  min-width: 20px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.java-fundamentals-screen .jc-code-line code {
+  color: #dce9ff;
+  font-size: 12px;
+}
+
+.java-fundamentals-screen .jc-code-line.active {
+  background: #352950;
+  border-left-color: #a78bfa;
+  animation: jc-flash .3s ease-out;
+}
+
+.java-fundamentals-screen .jc-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.java-fundamentals-screen .jc-explain {
+  padding: 16px;
+  background: #202a43;
+  border: 1px solid #445273;
+  border-radius: 12px;
+}
+
+.java-fundamentals-screen .jc-explain small {
+  font-weight: 800;
+  color: #bdb1ff;
+  font-size: 11px;
+}
+
+.java-fundamentals-screen .jc-explain h3 {
+  margin: 13px 0 8px;
+  font-size: 18px;
+}
+
+.java-fundamentals-screen .jc-explain p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.java-fundamentals-screen .jc-vars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 9px;
+}
+
+.java-fundamentals-screen .jc-var {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid #a78bfa;
+  background: #30264d;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.java-fundamentals-screen .jc-var small {
+  color: #c3b8df;
+}
+
+.java-fundamentals-screen .jc-var strong {
+  font-size: 18px;
+}
+
+/* OUTPUT TERMINAL */
+
+.java-fundamentals-screen .jc-terminal {
+  background: #080f20;
+  border: 1px solid #384766;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.java-fundamentals-screen .jc-terminal small {
+  display: block;
+  background: #202a43;
+  color: #b8c8df;
+  padding: 10px 14px;
+}
+
+.java-fundamentals-screen .jc-terminal pre {
+  margin: 0;
+  padding: 15px;
+  min-height: 60px;
+  color: #b5f4d0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* CONTROLS */
+
+.java-fundamentals-screen .jc-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.java-fundamentals-screen .jc-controls button:disabled,
+.java-fundamentals-screen .jo-controls button:disabled,
+.java-fundamentals-screen .java-io-controls button:disabled,
+.java-fundamentals-screen .java-quiz-controls button:disabled,
+.jv-controls button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.java-fundamentals-screen .jc-note {
+  font-size: 12px;
+  color: #aab8d5;
+}
+
+.java-fundamentals-screen .jc-takeaway {
+  border-left: 3px solid #a78bfa;
+  background: #1b233b;
+  border-radius: 6px;
+  padding: 13px;
+}
+
+/* BEGINNER MISTAKES */
+
+.java-fundamentals-screen .jc-mistakes {
+  display: grid;
+  gap: 14px;
+}
+
+.java-fundamentals-screen .jc-mistake {
+  padding: 17px;
+  background: #161f36;
+  border: 1px solid #405071;
+  border-radius: 12px;
+}
+
+.java-fundamentals-screen .jc-mistake h3 {
+  margin: 0 0 12px;
+}
+
+.java-fundamentals-screen .jc-mistake small {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.java-fundamentals-screen .jc-mistake pre {
+  padding: 14px;
+  background: #38232f;
+  border-radius: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.java-fundamentals-screen .jc-fix {
+  padding: 13px;
+  background: #16382d;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+.java-fundamentals-screen .jc-fix small {
+  color: #86efac;
+}
+
+.java-fundamentals-screen .jc-fix pre {
+  background: #0e2921;
+}
+
+/* ANIMATIONS */
+
+@keyframes javaIOPulse {
+  from {
+    box-shadow: 0 0 0 6px #a78bfa44;
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes javaIOBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes jv-pop {
+  from {
+    box-shadow: 0 0 0 6px #a78bfa44;
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes jo-pop {
+  from {
+    transform: scale(.97);
+    opacity: .65;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes jc-flash {
+  from {
+    box-shadow: 0 0 0 5px #a78bfa55;
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .java-fundamentals-screen .java-io-viz-grid,
+  .jv-viz-grid,
+  .java-fundamentals-screen .jo-sim-grid,
+  .java-fundamentals-screen .jc-sim-grid {
     grid-template-columns: 1fr;
-    padding: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .java-fundamentals-screen .cq-embedded-lesson {
+    padding: 24px 18px 65px;
+  }
+}
+
+@media (max-width: 520px) {
+  .java-fundamentals-screen .java-io-viz,
+  .jv-viz,
+  .java-fundamentals-screen .jo-simulator,
+  .java-fundamentals-screen .jc-sim {
+    padding: 10px;
   }
 
-  .java-sidebar {
-    position: static;
-    max-height: 260px;
+  .java-fundamentals-screen .java-io-flow-box {
+    min-width: 85px;
+  }
+
+  .java-fundamentals-screen .java-io-arrow {
+    font-size: 16px;
+  }
+
+  .java-fundamentals-screen .java-io-code-line code,
+  .jv-code-line code,
+  .java-fundamentals-screen .jo-code-line code,
+  .java-fundamentals-screen .jc-code-line code {
+    font-size: 11px;
+  }
+
+  .java-fundamentals-screen .jc-controls {
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .java-fundamentals-screen .java-io-cursor,
+  .java-fundamentals-screen .java-io-variable.filled,
+  .java-fundamentals-screen .java-io-code-line.active,
+  .jv-box.jv-filled,
+  .jv-code-line.jv-active,
+  .java-fundamentals-screen .jo-result,
+  .java-fundamentals-screen .jc-code-line.active,
+  .java-fundamentals-screen .jc-branch.taken {
+    animation: none;
   }
 }

@@ -1,0 +1,56 @@
+CODE QUEST - LEARNING CLONE
+===========================
+This folder is a separate, editable clone based on CODE QUEST - CORRECTED.
+Your original ZIP, original backup ZIP, and previous corrected ZIP were not modified.
+
+QUICK PREVIEW (no npm install needed)
+1. Extract this ZIP first.
+2. Open the preview folder and double-click index.html in your browser.
+   This is a snapshot of the updated React app. Browser local-file storage policies
+   vary; progress in the preview and in localhost may be separate.
+3. To edit the actual project, use the VS Code instructions below.
+
+DEVELOP IN VS CODE
+1. Keep this folder separate from your original project. Prefer C:\Projects over
+   a OneDrive-synced Desktop folder to avoid syncing many dependency files.
+2. Open the inner CODE QUEST - LEARNING CLONE folder in VS Code. Confirm that
+   package.json is visible at its root.
+3. Install Node.js 22.12 or newer (or another version satisfying Vite's engines).
+4. In the VS Code terminal run these commands, one at a time:
+      npm ci
+      npm run lint
+      npm run build
+      npm run dev
+5. Open the exact Local URL Vite prints, usually http://localhost:5173/.
+   Keep the terminal running while using the website.
+
+WHAT THIS VERSION INCLUDES
+- Original landing page and C++ fundamentals (corrected baseline).
+- All 11 Java fundamentals lesson entries now have lessons and quizzes.
+- 17 Python lessons, 10 OOP, 12 DBMS, 10 OS, 11 Computer Networks lessons.
+- 23 DSA modules with identical C++ and Java exercise sequences. 105 practice
+  exercises per language, including 32 Arrays exercises and 22 pattern exercises.
+- One numbered practice question at a time, previous/next navigation, answer
+  reveal, click-to-inspect memory blocks, guided traces, and quiz feedback.
+- The original green Striver A2Z button opens the official sheet in a new tab.
+- Progress is stored locally in the browser. No backend or live compiler.
+
+SCOPE AND TESTS
+This is a substantial beginner/interview-foundation expansion, not a full copy
+of the 495-problem official A2Z sheet, nor a fully exhaustive interview course.
+Some advanced algorithms are introduced conceptually and still need dedicated
+worked problems. Concept visualizers are simplified worked examples. Program
+visualizers are guided traces for the shown input, not arbitrary-code runners.
+The 105 C++ and 105 Java DSA programs were compiled and run with their example
+inputs; outputs matched (ignoring incidental whitespace). The 17 Python and six
+new Java fundamentals examples also matched their sample outputs. ESLint passed.
+Browser navigation, Arrays practice arrows, clickable blocks, quizzes, all core
+course navigation, Java additions and C++ entry were smoke-tested in Chromium
+using the offline bundle. The native Vite build could not be completed in the
+Linux test environment because the uploaded installed dependency was Windows-only.
+The preview is a static snapshot; source edits require rebuilding the preview or
+using Vite. Do not use the preview HTML as the editable source.
+
+The ZIP intentionally excludes node_modules and .git history. npm ci installs
+project dependencies from the retained package-lock.json. The original archive
+remains the complete recovery copy.

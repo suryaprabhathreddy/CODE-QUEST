@@ -1,4 +1,6 @@
 import DSADashboard from "./DSAdashboard";
+import StudyCourse from "./StudyCourse";
+import { pythonLessons, coreCourses } from "./courseData";
 import JavaFundamentals from "./JavaFundamentals";
 import "./CODEQUEST_Visualizer_Theme.css";
 import "./CODEQUEST_Conditions_Syntax_Flow_Mistakes.css";
@@ -21,7 +23,6 @@ const walkthroughs = {
 function ExecutionVisualizer({topic}) {
  const [step,setStep]=useState(0);
  const example=walkthroughs[topic];
- useEffect(()=>setStep(0),[topic]);
  if(!example)return null;
  const current=example.steps[step];
  return <section className="lesson-card cq-execution">
@@ -198,7 +199,6 @@ function ConditionsCodeVisualizer({example,index}) {
   const current=steps[Math.min(step,steps.length-1)];
   const completedIterations = valid ? steps.slice(0, step+1).filter(s => s.title === 'Print this iteration' || s.title === 'Add to the sum').length : 0;
   const promptText = index===0?`Enter your age: ${inputs.age}\n`:index===1?`Enter your marks: ${inputs.marks}\n`:index===2?`Enter username: ${inputs.username}\nEnter password: ${inputs.password}\n`:index===3?`Enter two numbers: ${inputs.a} ${inputs.b}\nEnter operator (+, -, *, /): ${inputs.op}\n`:`Enter two numbers: ${inputs.a} ${inputs.b}\n`;
-  useEffect(()=>{setInputs(initial);setStep(0)},[index]);
   const editorScrollRef=useRef(null);
   useEffect(()=>{const container=editorScrollRef.current;const line=activeRef.current;if(container&&line){const target=line.offsetTop-container.offsetTop-container.clientHeight/2+line.clientHeight/2;container.scrollTop=Math.max(0,target);}},[step,index,inputs]);
   const update=(name,value)=>{setInputs(old=>({...old,[name]:value}));setStep(0)};
@@ -226,178 +226,15 @@ function ConditionsCodeVisualizer({example,index}) {
 
 
 // Loops practice: the teaching code uses fixed values; the guided visualizer simulates cin input.
-const forLoopExamples = [{"title": "Print Numbers from 1 to 6", "default": 6, "question": "Write a C++ program using a for loop to print numbers from 1 to 6.", "output": "1 2 3 4 5 6", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        cout << i << \" \";\n    }\n\n    return 0;\n}", "visualCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int limit;\n    cout << \"Enter the ending number: \";\n    cin >> limit;\n    for (int i = 1; i <= limit; i++) {\n        cout << i << \" \";\n    }\n    return 0;\n}", "label": "Enter the ending number", "var": "limit", "explanation": "The loop starts at 1, prints each number, and increases i by 1 until it reaches 6."}, {"title": "Print Numbers from 6 to 1", "default": 6, "question": "Write a C++ program using a for loop to print numbers from 6 to 1 in reverse order.", "output": "6 5 4 3 2 1", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 6; i >= 1; i--) {\n        cout << i << \" \";\n    }\n\n    return 0;\n}", "visualCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int start;\n    cout << \"Enter the starting number: \";\n    cin >> start;\n    for (int i = start; i >= 1; i--) {\n        cout << i << \" \";\n    }\n    return 0;\n}", "label": "Enter the starting number", "var": "start", "explanation": "The loop starts at 6 and uses i-- to decrease the value by 1 after each repetition."}, {"title": "Print Odd Numbers from 1 to 15", "default": 15, "question": "Write a C++ program using a for loop to print all odd numbers between 1 and 15.", "output": "1 3 5 7 9 11 13 15", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 15; i += 2) {\n        cout << i << \" \";\n    }\n\n    return 0;\n}", "visualCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int limit;\n    cout << \"Enter the ending number: \";\n    cin >> limit;\n    for (int i = 1; i <= limit; i += 2) {\n        cout << i << \" \";\n    }\n    return 0;\n}", "label": "Enter the ending number", "var": "limit", "explanation": "The loop starts at 1 and increases by 2 each time, so it prints only odd numbers."}, {"title": "Sum of the First 10 Natural Numbers", "default": 10, "question": "Write a C++ program using a for loop to calculate the sum of the first 10 natural numbers.", "output": "Sum = 55", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n\n    for (int i = 1; i <= 10; i++) {\n        sum = sum + i;\n    }\n\n    cout << \"Sum = \" << sum;\n\n    return 0;\n}", "visualCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cout << \"Enter how many natural numbers: \";\n    cin >> n;\n    int sum = 0;\n    for (int i = 1; i <= n; i++) {\n        sum = sum + i;\n    }\n    cout << \"Sum = \" << sum;\n    return 0;\n}", "label": "Enter how many natural numbers", "var": "n", "explanation": "The variable sum starts at 0. Each number from 1 to 10 is added to it. For example, 0 + 1 + 2 + 3 + ... + 10 = 55."}, {"title": "Multiplication Table of 4", "default": 4, "question": "Write a C++ program using a for loop to print the multiplication table of 4 from 1 to 10.", "output": "4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int number = 4;\n\n    for (int i = 1; i <= 10; i++) {\n        cout << number << \" x \" << i\n             << \" = \" << number * i << endl;\n    }\n\n    return 0;\n}", "visualCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int number;\n    cout << \"Enter the table number: \";\n    cin >> number;\n    for (int i = 1; i <= 10; i++) {\n        cout << number << \" x \" << i << \" = \" << number * i << endl;\n    }\n    return 0;\n}", "label": "Enter the table number", "var": "number", "explanation": "The loop runs from 1 to 10. Each time, it multiplies 4 by the current value of i and prints the result."}];
 
-function forLoopTrace(exampleIndex, value) {
-  const example = forLoopExamples[exampleIndex];
-  const lines = example.visualCode.split('\n');
-  const lineOf = (fragment) => Math.max(1, lines.findIndex(line => line.includes(fragment)) + 1);
-  const trace = [];
-  const memory = {};
-  let consoleText = '';
-  const push = (fragment, title, detail, kind = 'check') => trace.push({line:lineOf(fragment),title,detail,kind,memory:{...memory},output:consoleText});
-  memory[example.var] = value;
-  push('cin >>', 'Read the entered value', `cin reads ${value} and stores it in ${example.var}.`, 'input');
-  if (exampleIndex === 3) {memory.sum=0;push('int sum = 0;', 'Initialize sum', 'Set sum to 0 before adding the numbers.', 'check');}
-  const max = exampleIndex===4?10:exampleIndex===2?Math.ceil(value/2):value;
-  for (let iteration=0;iteration<max;iteration++) {
-    const i=exampleIndex===1?value-iteration:exampleIndex===2?1+2*iteration:iteration+1;
-    if (exampleIndex===2 && i>value) break;
-    memory.i=i;
-    const condition=exampleIndex===1?`${i} >= 1`:exampleIndex===4?`${i} <= 10`:`${i} <= ${value}`;
-    push('for (int i', 'Check loop condition', `${condition} is TRUE. Execute the loop body.`, 'condition');
-    if (exampleIndex===3) {
-      const before=memory.sum;memory.sum+=i;
-      push('sum = sum + i;', 'Add to the sum', `sum = ${before} + ${i} = ${memory.sum}.`, 'check');
-    } else {
-      const printed=exampleIndex===4?`${value} x ${i} = ${value*i}\n`:`${i} `;
-      consoleText+=printed;
-      push('cout <<', 'Print this iteration', `The loop prints ${exampleIndex===4?`${value} x ${i} = ${value*i}`:i}.`, 'output');
-    }
-    if(iteration<max-1 && !(exampleIndex===2 && i+2>value)) push('for (int i', 'Update the counter', exampleIndex===1?`i decreases from ${i} to ${i-1}.`:exampleIndex===2?`i increases from ${i} to ${i+2}.`:`i increases from ${i} to ${i+1}.`, 'check');
-  }
-  const next=exampleIndex===1?0:exampleIndex===2?1+2*Math.ceil(value/2):exampleIndex===4?11:value+1;
-  memory.i=next;
-  push('for (int i', 'Loop stops', `The loop condition is FALSE for i = ${next}. The loop ends.`, 'condition');
-  if(exampleIndex===3){consoleText=`Sum = ${memory.sum}`;push('cout << "Sum = "', 'Print the final sum', `The sum of the first ${value} natural numbers is ${memory.sum}.`, 'output');}
-  push('return 0;', 'Program finished', 'All iterations are complete.', 'check');
-  return trace;
-}
 
-function ForLoopVisualizer({example,index}) {
-  const [input,setInput]=useState(String(example.default));
-  const [step,setStep]=useState(0);
-  const editorScrollRef=useRef(null);
-  const activeRef=useRef(null);
-  useEffect(()=>{setInput(String(example.default));setStep(0)},[index]);
-  const valid=/^\d+$/.test(input.trim()) && Number(input)>=1 && Number(input)<=30;
-  const steps=valid?forLoopTrace(index,Number(input)):[];
-  const current=steps[Math.min(step,steps.length-1)];
-  const completedIterations = valid ? steps.slice(0, step+1).filter(s => s.title === 'Print this iteration' || s.title === 'Add to the sum').length : 0;
-  useEffect(()=>{const container=editorScrollRef.current;const line=activeRef.current;if(container&&line){container.scrollTop=Math.max(0,line.offsetTop-container.offsetTop-container.clientHeight/2+line.clientHeight/2);}},[step,index,input]);
-  const lines=example.visualCode.split('\n');
-  return <div className="cq-cond-visual">
-    <div className="cq-cond-top"><div><span className="subject-label">GUIDED CODE VISUALIZER</span><h3>Watch the for loop execute</h3><p>Enter your own value, then use Next step to watch each condition check, loop body, and counter update.</p></div><span className="cq-cond-live">Interactive example</span></div>
-    <div className="cq-cond-inputs"><div className="cq-cond-input-heading"><span>✦</span><strong>ENTER INPUT</strong><small>Try your own values</small></div><div className="cq-cond-fields"><label className="cq-cond-input"><span>{example.label}</span><input type="number" min="1" max="30" step="1" value={input} onChange={e=>{setInput(e.target.value);setStep(0);}} /></label></div></div>
-    {!valid?<p className="cq-cond-warning">Enter a whole number from 1 to 30 to start the walkthrough.</p>:<>
-      <div className="cq-cond-progress"><div><strong>Execution progress · {completedIterations} iteration{completedIterations===1?'':'s'} completed</strong><span>Step {step+1} of {steps.length}</span></div><div className="cq-cond-track"><div style={{width:`${100*(step+1)/steps.length}%`}}/></div></div>
-      <div className="cq-cond-grid"><div className="cq-cond-editor"><div className="cq-cond-editor-head"><span className="cq-cond-editor-dot"/> main.cpp <small>C++</small></div><div className="cq-cond-lines" ref={editorScrollRef}>{lines.map((line,i)=><div key={i} ref={i+1===current.line?activeRef:null} className={'cq-cond-line '+(i+1===current.line?'cq-cond-line-active':'')}><span className="cq-cond-number">{i+1}</span><code>{line||' '}</code>{i+1===current.line&&<span className="cq-cond-pointer">← executing</span>}</div>)}</div></div>
-      <div className="cq-cond-details"><div className={'cq-cond-operation cq-cond-'+current.kind}><span className="cq-cond-eyebrow">CURRENT STEP</span><h4>{current.title}</h4><p>{current.detail}</p><span className="cq-cond-status">{current.kind==='input'?'● Reading input':current.kind==='condition'?'◆ Evaluating condition':current.kind==='output'?'↳ Printing output':'✓ Updating values'}</span></div><div className="cq-cond-memory"><span className="cq-cond-eyebrow">VARIABLES IN MEMORY</span><div className="cq-cond-memory-grid">{Object.entries(current.memory).map(([name,value])=><div className="cq-cond-memory-cell" key={name}><small>{name}</small><strong>{String(value)}</strong></div>)}</div></div><div className="cq-cond-console"><div className="cq-cond-console-title"><span>●</span> Console output</div><pre>{`Input (${example.var}): ${input}\n`+(current.output || '(No output yet)')+(current.kind==='output'?'':'\n[Trace] '+current.detail)}</pre></div></div></div>
-      <div className="cq-cond-controls"><button type="button" disabled={step===0} onClick={()=>setStep(x=>x-1)}>← Previous</button><button type="button" onClick={()=>setStep(0)}>↻ Reset</button><button type="button" className="cq-cond-next" disabled={step===steps.length-1} onClick={()=>setStep(x=>x+1)}>Next step →</button></div>
-    </>}
-    <p className="cq-cond-disclaimer">This is a guided simulation, not a live C++ compiler. The code above uses fixed values for teaching; the visualizer uses cin and the input field simulates what the student types.</p>
-  </div>;
-}
 
-function ForLoopQuestion({example,index}) {
-  return <section className="lesson-card intro-section cq-new-topic cq-conditions-lesson">
-    <span className="subject-label">PROGRAM {index+1} / {forLoopExamples.length} · FOR LOOP</span>
-    <h2>{index+1}. {example.title}</h2>
-    <p><strong>Question:</strong> {example.question}</p>
-    <h3>Complete C++ Code</h3>
-    <pre className="cq-topic-code"><code>{example.code}</code></pre>
-    <h3>Expected Output</h3>
-    <div className="cq-cond-static-output"><div>OUTPUT</div><pre>{example.output}</pre></div>
-    <p><strong>Explanation:</strong> {example.explanation}</p>
-    <h3>Guided Code Visualizer</h3>
-    <p>Unlike the fixed example above, this version uses <code>cin &gt;&gt; {example.var};</code>. Enter a number, then follow the code one step at a time.</p>
-    <ForLoopVisualizer example={example} index={index}/>
-  </section>;
-}
 
-const loopExtraExamples = [
-  {title:'Factorial Using a For Loop',intro:'Factorial means multiplying all whole numbers from 1 to n. For example, 5! = 1 × 2 × 3 × 4 × 5.',code:`#include <iostream>
-using namespace std;
-int main() {
-    int factorial = 1;
-    for (int i = 1; i <= 5; i++) {
-        factorial = factorial * i;
-    }
-    cout << "Factorial = " << factorial;
-    return 0;
-}`,output:'Factorial = 120',explanation:'The result grows each time: 1 → 2 → 6 → 24 → 120.'},
-  {title:'While Loop — Count from 1 to 5',intro:'Use while when the number of repetitions depends on a condition. The condition is checked before each repetition.',code:`#include <iostream>
-using namespace std;
-int main() {
-    int i = 1;
-    while (i <= 5) {
-        cout << i << " ";
-        i++;
-    }
-    return 0;
-}`,output:'1 2 3 4 5',explanation:'First check i <= 5, then print i and increase it. When i becomes 6, the loop stops.'},
-  {title:'While Loop — Countdown',intro:'A while loop can count backwards too.',code:`#include <iostream>
-using namespace std;
-int main() {
-    int i = 5;
-    while (i >= 1) {
-        cout << i << " ";
-        i--;
-    }
-    return 0;
-}`,output:'5 4 3 2 1',explanation:'i-- decreases the value after each print.'},
-  {title:'Do-While Loop — Runs at Least Once',intro:'A do-while loop runs its body first and checks the condition afterwards.',code:`#include <iostream>
-using namespace std;
-int main() {
-    int i = 6;
-    do {
-        cout << i;
-        i++;
-    } while (i <= 5);
-    return 0;
-}`,output:'6',explanation:'Even though 6 <= 5 is false, the body runs once before the condition is checked.'},
-  {title:'Do-While Loop — Simple Menu',intro:'A menu can be displayed at least once, even if the user chooses to exit immediately.',code:`#include <iostream>
-using namespace std;
-int main() {
-    int choice;
-    do {
-        cout << "1. Say Hello\\n0. Exit\\n";
-        cin >> choice;
-        if (choice == 1) cout << "Hello!\\n";
-    } while (choice != 0);
-    return 0;
-}`,output:'1. Say Hello\n0. Exit\n(Enter 1)\nHello!\n1. Say Hello\n0. Exit\n(Enter 0)',explanation:'The menu appears first. It repeats until the user enters 0.'},
-  {title:'Nested Loops — Star Pattern',intro:'The outer loop controls the rows. The inner loop prints the stars in each row.',code:`#include <iostream>
-using namespace std;
-int main() {
-    for (int row = 1; row <= 4; row++) {
-        for (int col = 1; col <= 4; col++) {
-            cout << "* ";
-        }
-        cout << endl;
-    }
-    return 0;
-}`,output:'* * * *\n* * * *\n* * * *\n* * * *',explanation:'There are 4 rows. For each row, the inner loop prints 4 stars.'},
-  {title:'Nested Loops — Number Pattern',intro:'Here the inner loop prints numbers from 1 up to the current row number.',code:`#include <iostream>
-using namespace std;
-int main() {
-    for (int row = 1; row <= 4; row++) {
-        for (int col = 1; col <= row; col++) {
-            cout << col << " ";
-        }
-        cout << endl;
-    }
-    return 0;
-}`,output:'1\n1 2\n1 2 3\n1 2 3 4',explanation:'The outer loop selects a row; the inner loop runs row times.'},
-  {title:'Break — Stop a Loop Early',intro:'break immediately ends the nearest loop.',code:`#include <iostream>
-using namespace std;
-int main() {
-    for (int i = 1; i <= 6; i++) {
-        if (i == 4) break;
-        cout << i << " ";
-    }
-    return 0;
-}`,output:'1 2 3',explanation:'When i becomes 4, break exits the loop before 4 is printed.'},
-  {title:'Continue — Skip One Iteration',intro:'continue skips the rest of the current iteration and moves to the next one.',code:`#include <iostream>
-using namespace std;
-int main() {
-    for (int i = 1; i <= 6; i++) {
-        if (i == 4) continue;
-        cout << i << " ";
-    }
-    return 0;
-}`,output:'1 2 3 5 6',explanation:'When i is 4, printing is skipped, but the loop continues with 5.'}
-];
+
+
+
+
+
 
 function ProgrammingLanguageLogo({language}) {
   if(language==='cpp') return <svg viewBox="0 0 80 80" width="68" height="68" role="img" aria-label="C++ logo"><path fill="#659ad2" d="M40 2 73 21v38L40 78 7 59V21Z"/><path fill="#fff" d="M43 22a22 22 0 1 0 0 36v-10a12 12 0 1 1 0-16V22Z"/><path fill="#fff" d="M49 37h8v-7h5v7h7v5h-7v7h-5v-7h-8Z"/></svg>;
@@ -405,288 +242,20 @@ function ProgrammingLanguageLogo({language}) {
   return <svg viewBox="0 0 80 80" width="68" height="68" role="img" aria-label="Java logo"><path d="M38 10c13 11-14 15 1 27M47 7c8 12-8 18-6 24" fill="none" stroke="#f89820" strokeWidth="4" strokeLinecap="round"/><path d="M22 40h33v10c0 10-7 16-16 16s-17-6-17-16V40ZM55 43h5c11 0 7 15-5 15M17 70c15 7 33 7 47 0" fill="none" stroke="#5382a1" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round"/></svg>;
 }
 
-function LoopCodeExample({example}) {
-  return <section className="lesson-card intro-section cq-new-topic">
-    <h3>{example.title}</h3><p>{example.intro}</p>
-    <pre className="cq-topic-code"><code>{example.code}</code></pre>
-    <h4>Output</h4><div className="cq-cond-static-output"><pre>{example.output}</pre></div>
-    <p><strong>How it works:</strong> {example.explanation}</p>
-  </section>;
-}
+
 
 // Step-by-step guided simulations for nested loops, break and continue.
-function PatternAndControlVisualizer({exampleIndex}) {
-  const example = loopExtraExamples[exampleIndex];
-  const [step, setStep] = useState(0);
-  const [rows, setRows] = useState(4);
-  const [skipAt, setSkipAt] = useState(4);
-  const nested = exampleIndex === 5 || exampleIndex === 6;
-  const star = exampleIndex === 5;
-  const isBreak = exampleIndex === 7;
-  const code = nested ? (star
-    ? `#include <iostream>\nusing namespace std;\nint main() {\n    int rows;\n    cin >> rows;\n    for (int row = 1; row <= rows; row++) {\n        for (int col = 1; col <= 4; col++) {\n            cout << "* ";\n        }\n        cout << endl;\n    }\n    return 0;\n}`
-    : `#include <iostream>\nusing namespace std;\nint main() {\n    int rows;\n    cin >> rows;\n    for (int row = 1; row <= rows; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << col << " ";\n        }\n        cout << endl;\n    }\n    return 0;\n}`)
-    : `#include <iostream>\nusing namespace std;\nint main() {\n    int stopAt;\n    cin >> stopAt;\n    for (int i = 1; i <= 6; i++) {\n        if (i == stopAt) ${isBreak ? 'break' : 'continue'};\n        cout << i << " ";\n    }\n    return 0;\n}`;
-  const lines = code.split('\n');
-  const findLine = (fragment) => lines.findIndex(line => line.includes(fragment)) + 1;
-  const steps = [];
-  const mem = {};
-  let output = '';
-  const push = (fragment, title, detail, kind='check') => steps.push({line:findLine(fragment), title, detail, kind, memory:{...mem}, output});
-  if(nested) {
-    mem.rows = rows;
-    push('cin >> rows;', 'Read input', `Use ${rows} rows.`, 'input');
-    for(let row=1; row<=rows; row++) {
-      mem.row=row;
-      push('for (int row', 'Check outer loop', `${row} <= ${rows} is true. Begin row ${row}.`, 'condition');
-      const cols = star ? 4 : row;
-      for(let col=1; col<=cols; col++) {
-        mem.col=col;
-        push('for (int col', 'Check inner loop', `${col} <= ${cols} is true.`, 'condition');
-        output += star ? '* ' : `${col} `;
-        push('cout <<', 'Print a value', `Print ${star ? '*' : col} in row ${row}, column ${col}.`, 'output');
-      }
-      mem.col=cols+1;
-      push('for (int col', 'Inner loop ends', `${cols+1} <= ${cols} is false.`, 'condition');
-      output += '\n';
-      push('cout << endl;', 'Move to next row', 'Print a newline.', 'output');
-    }
-    mem.row=rows+1;
-    push('for (int row', 'Outer loop ends', `${rows+1} <= ${rows} is false.`, 'condition');
-  } else {
-    mem.stopAt=skipAt;
-    push('cin >> stopAt;', 'Read input', `Use ${skipAt} as the ${isBreak?'break':'skip'} value.`, 'input');
-    for(let i=1;i<=6;i++) {
-      mem.i=i;
-      push('for (int i', 'Check loop', `${i} <= 6 is true.`, 'condition');
-      push('if (i == stopAt)', 'Check control statement', `${i} == ${skipAt} is ${i===skipAt?'TRUE':'FALSE'}.`, 'condition');
-      if(i===skipAt) {
-        push('if (i == stopAt)', isBreak?'Break: exit loop':'Continue: skip printing', isBreak?'The loop ends immediately.':'Skip the rest of this iteration; proceed to the next value.', 'check');
-        if(isBreak) break;
-        continue;
-      }
-      output += `${i} `;
-      push('cout << i', 'Print current number', `Print ${i}.`, 'output');
-    }
-    push('return 0;', 'Program complete', 'Execution is finished.');
-  }
-  if(nested) push('return 0;', 'Program complete', 'Both loops are finished.');
-  const current=steps[Math.min(step,steps.length-1)];
-  return <div className="cq-cond-visual">
-    <div className="cq-cond-top"><div><span className="subject-label">GUIDED CODE VISUALIZER</span><h3>{nested?'Watch both loops execute':isBreak?'See how break stops the loop':'See how continue skips an iteration'}</h3><p>Use Next step to follow the highlighted code and variables.</p></div><span className="cq-cond-live">Interactive example</span></div>
-    <div className="cq-cond-inputs"><div className="cq-cond-input-heading"><strong>ENTER INPUT</strong><small>Try your own values</small></div><div className="cq-cond-fields"><label className="cq-cond-input"><span>{nested?'Number of rows (1–8)':isBreak?'Break when i equals':'Skip when i equals'}</span><input type="number" min="1" max={nested?8:6} value={nested?rows:skipAt} onChange={e=>{const value=Math.max(1,Math.min(nested?8:6,Number(e.target.value)||1));if(nested)setRows(value);else setSkipAt(value);setStep(0);}}/></label></div></div>
-    <div className="cq-cond-progress"><div><strong>Execution progress</strong><span>Step {step+1} of {steps.length}</span></div><div className="cq-cond-track"><div style={{width:`${100*(step+1)/steps.length}%`}}/></div></div>
-    <div className="cq-cond-grid"><div className="cq-cond-editor"><div className="cq-cond-editor-head"><span className="cq-cond-editor-dot"/> main.cpp <small>C++</small></div><div className="cq-cond-lines">{lines.map((line,i)=><div key={i} className={'cq-cond-line '+(i+1===current.line?'cq-cond-line-active':'')}><span className="cq-cond-number">{i+1}</span><code>{line||' '}</code>{i+1===current.line&&<span className="cq-cond-pointer">← executing</span>}</div>)}</div></div><div className="cq-cond-details"><div className={'cq-cond-operation cq-cond-'+current.kind}><span className="cq-cond-eyebrow">CURRENT STEP</span><h4>{current.title}</h4><p>{current.detail}</p></div><div className="cq-cond-memory"><span className="cq-cond-eyebrow">VARIABLES IN MEMORY</span><div className="cq-cond-memory-grid">{Object.entries(current.memory).map(([name,value])=><div className="cq-cond-memory-cell" key={name}><small>{name}</small><strong>{String(value)}</strong></div>)}</div></div><div className="cq-cond-console"><div className="cq-cond-console-title">● Console output</div><pre>{current.output||'(No output yet)'}</pre></div></div></div>
-    <div className="cq-cond-controls"><button type="button" disabled={step===0} onClick={()=>setStep(x=>x-1)}>← Previous</button><button type="button" onClick={()=>setStep(0)}>↻ Reset</button><button type="button" className="cq-cond-next" disabled={step===steps.length-1} onClick={()=>setStep(x=>x+1)}>Next step →</button></div>
-    <p className="cq-cond-disclaimer">Guided simulation, not a live C++ compiler. The interactive code uses cin; the teaching example above uses fixed values.</p>
-  </div>;
-}
-function LoopExampleWithVisualizer({example,index}) {
-  return <section className="lesson-card intro-section cq-new-topic"><span className="subject-label">{index < 7 ? "NESTED LOOP PROGRAM" : "BREAK / CONTINUE PROGRAM"}</span><h2>{example.title}</h2><p>{example.intro}</p><h3>Complete C++ Code</h3><pre className="cq-topic-code"><code>{example.code}</code></pre><h3>Expected Output</h3><div className="cq-cond-static-output"><div>OUTPUT</div><pre>{example.output}</pre></div><p><strong>How it works:</strong> {example.explanation}</p><PatternAndControlVisualizer exampleIndex={index}/></section>;
-}
 
-const loopMistakes = [
-  {title:'Infinite loop — forgetting the update',wrong:'int i = 1;\nwhile (i <= 5) {\n    cout << i;\n}',right:'int i = 1;\nwhile (i <= 5) {\n    cout << i;\n    i++;\n}',why:'Without i++, i stays 1 and the condition never becomes false.'},
-  {title:'Wrong condition',wrong:'for (int i = 1; i >= 5; i++) {\n    cout << i;\n}',right:'for (int i = 1; i <= 5; i++) {\n    cout << i;\n}',why:'The original condition is false at i = 1, so the loop never starts.'},
-  {title:'Semicolon after for',wrong:'for (int i = 1; i <= 5; i++);\n{ cout << "Hello"; }',right:'for (int i = 1; i <= 5; i++) {\n    cout << "Hello";\n}',why:'The semicolon makes the loop body empty. The block below is separate.'},
-  {title:'Updating in the wrong direction',wrong:'for (int i = 5; i >= 1; i++) {\n    cout << i;\n}',right:'for (int i = 5; i >= 1; i--) {\n    cout << i;\n}',why:'To count down, decrease i with i-- instead of increasing it.'}
-];
-const loopQuiz = [
-  {q:'Which part of a for loop runs only once at the beginning?',options:['Condition','Initialization','Update','Loop body'],answer:1,why:'Initialization sets the starting value once.'},
-  {q:'What does i++ do?',options:['Subtracts 1','Adds 2','Adds 1','Stops the loop'],answer:2,why:'i++ increases i by one.'},
-  {q:'Which loop always runs its body at least once?',options:['for','while','do-while','None'],answer:2,why:'do-while checks the condition after executing the body.'},
-  {q:'What does break do?',options:['Skips one print','Exits the nearest loop','Restarts the loop','Increases i'],answer:1,why:'break stops the nearest enclosing loop immediately.'},
-  {q:'In nested loops, what usually controls the rows?',options:['Inner loop','Outer loop','cout','return'],answer:1,why:'The outer loop selects each row; the inner loop handles columns.'}
-];
-function LoopsQuickQuiz() {
-  const [answers,setAnswers]=useState({});
-  const [submitted,setSubmitted]=useState(false);
-  const score=loopQuiz.filter((q,i)=>answers[i]===q.answer).length;
-  return <section className="lesson-card intro-section cq-new-topic">
-    <span className="subject-label">CHECK YOUR UNDERSTANDING</span><h2>Loops — Quick Quiz</h2>
-    <p>Five simple questions. Select one answer for each and submit to see explanations.</p>
-    {loopQuiz.map((q,i)=><div key={i} style={{marginBottom:24}}><h3>{i+1}. {q.q}</h3>
-      {q.options.map((option,j)=><label key={j} style={{display:'block',margin:'8px 0',cursor:'pointer'}}><input type="radio" name={'loopQuiz'+i} checked={answers[i]===j} disabled={submitted} onChange={()=>setAnswers(a=>({...a,[i]:j}))}/> {String.fromCharCode(65+j)}. {option}</label>)}
-      {submitted&&<p><strong>{answers[i]===q.answer?'Correct!':'Correct answer: '+String.fromCharCode(65+q.answer)}</strong> — {q.why}</p>}
-    </div>)}
-    {submitted?<><p><strong>Your score: {score} / {loopQuiz.length}</strong></p><button type="button" className="cq-cond-next" onClick={()=>{setAnswers({});setSubmitted(false)}}>Try Again</button></>:<button type="button" className="cq-cond-next" disabled={Object.keys(answers).length!==loopQuiz.length} onClick={()=>setSubmitted(true)}>Submit Quiz</button>}
-  </section>;
-}
-const whileLearningExamples = [
-  {title:'Print Numbers from 1 to 5',question:'Write a C++ program using a while loop to print numbers from 1 to 5.',default:5,label:'Ending number',var:'limit',mode:'up',code:`#include <iostream>
-using namespace std;
-int main() {
-    int i = 1;
-    while (i <= 5) {
-        cout << i << " ";
-        i++;
-    }
-    return 0;
-}`,output:'1 2 3 4 5',explanation:'Start at 1. Check i <= 5, print i, then increase i. Stop when i becomes 6.',visualCode:`#include <iostream>
-using namespace std;
-int main() {
-    int limit;
-    cout << "Enter ending number: ";
-    cin >> limit;
-    int i = 1;
-    while (i <= limit) {
-        cout << i << " ";
-        i++;
-    }
-    return 0;
-}`},
-  {title:'Print Numbers from 5 to 1',question:'Write a C++ program using a while loop to print numbers from 5 to 1.',default:5,label:'Starting number',var:'start',mode:'down',code:`#include <iostream>
-using namespace std;
-int main() {
-    int i = 5;
-    while (i >= 1) {
-        cout << i << " ";
-        i--;
-    }
-    return 0;
-}`,output:'5 4 3 2 1',explanation:'Start at 5, print i, decrease it by one, and stop after printing 1.',visualCode:`#include <iostream>
-using namespace std;
-int main() {
-    int start;
-    cout << "Enter starting number: ";
-    cin >> start;
-    int i = start;
-    while (i >= 1) {
-        cout << i << " ";
-        i--;
-    }
-    return 0;
-}`},
-  {title:'Count the Number of Digits',question:'Write a C++ program using a while loop to count the digits in a number.',default:12345,label:'Number',var:'number',mode:'digits',code:`#include <iostream>
-using namespace std;
-int main() {
-    int number = 12345;
-    int count = 0;
-    if (number == 0) count = 1;
-    while (number != 0) {
-        number = number / 10;
-        count++;
-    }
-    cout << "Digits = " << count;
-    return 0;
-}`,output:'Digits = 5',explanation:'Dividing an integer by 10 removes its last digit. Count how many divisions are needed to reach zero. Zero itself has one digit.',visualCode:`#include <iostream>
-using namespace std;
-int main() {
-    int number;
-    cout << "Enter a number: ";
-    cin >> number;
-    int count = 0;
-    if (number == 0) count = 1;
-    while (number != 0) {
-        number = number / 10;
-        count++;
-    }
-    cout << "Digits = " << count;
-    return 0;
-}`}
-];
-const doWhileLearningExamples = [
-  {title:'Print Numbers from 1 to 6',question:'Write a C++ program using a do-while loop to print numbers from 1 to 6.',default:6,label:'Ending number',var:'limit',mode:'up',code:`#include <iostream>
-using namespace std;
 
-int main() {
-    int i = 1;
 
-    do {
-        cout << i << " ";
-        i++;
-    } while (i <= 6);
 
-    return 0;
-}`,output:'1 2 3 4 5 6',explanation:'The loop starts with i = 1. It prints the number, increases i by 1, and then checks the condition. This continues until i becomes 7.',visualCode:`#include <iostream>
-using namespace std;
-int main() {
-    int limit;
-    cout << "Enter ending number: ";
-    cin >> limit;
-    int i = 1;
-    do {
-        cout << i << " ";
-        i++;
-    } while (i <= limit);
-    return 0;
-}`},
-  {title:'Print Numbers from 6 to 1',question:'Write a C++ program using a do-while loop to print numbers from 6 to 1 in reverse order.',default:6,label:'Starting number',var:'start',mode:'down',code:`#include <iostream>
-using namespace std;
 
-int main() {
-    int i = 6;
 
-    do {
-        cout << i << " ";
-        i--;
-    } while (i >= 1);
 
-    return 0;
-}`,output:'6 5 4 3 2 1',explanation:'The loop starts with i = 6. It prints the number and decreases i by 1. The loop stops when i becomes 0.',visualCode:`#include <iostream>
-using namespace std;
-int main() {
-    int start;
-    cout << "Enter starting number: ";
-    cin >> start;
-    int i = start;
-    do {
-        cout << i << " ";
-        i--;
-    } while (i >= 1);
-    return 0;
-}`}
-];
-function guidedLoopSteps(example,value,isDoWhile){
-  const lines=example.visualCode.split('\n');
-  const find=(fragment)=>Math.max(1,lines.findIndex(x=>x.includes(fragment))+1);
-  const steps=[];const memory={[example.var]:value};let output='';
-  const push=(fragment,title,detail,kind='check')=>steps.push({line:find(fragment),title,detail,kind,memory:{...memory},output});
-  push('cin >>','Read input',`Store ${value} in ${example.var}.`,'input');
-  let i=example.mode==='down'?value:example.mode==='digits'?value:1;
-  memory[example.mode==='digits'?'number':'i']=i;
-  if(example.mode==='digits'){memory.count=value===0?1:0;push('int count = 0','Initialize counter',`Count starts at ${memory.count}.`);}
-  else push('int i =','Initialize i',`Set i to ${i}.`);
-  const conditionFragment=example.mode==='digits'?'while (number != 0)':example.mode==='down'?'while (i >= 1)':isDoWhile?'while (i <= limit)':'while (i <= limit)';
-  const valid=()=>example.mode==='digits'?i!==0:example.mode==='down'?i>=1:i<=value;
-  for(let n=0;n<35;n++){
-    if(!isDoWhile){push(conditionFragment,'Check condition',`${example.mode==='digits'?`${i} != 0`:example.mode==='down'?`${i} >= 1`:`${i} <= ${value}`} is ${valid()?'TRUE':'FALSE'}.`,'condition');if(!valid())break;}
-    if(example.mode==='digits'){
-      const old=i;i=Math.trunc(i/10);memory.number=i;
-      push('number = number / 10','Remove last digit',`${old} / 10 becomes ${i} (integer division).`);
-      memory.count++;push('count++','Increase digit count',`count is now ${memory.count}.`);
-    }else{
-      output+=`${i} `;push('cout << i','Print number',`Print ${i}.`,'output');
-      const old=i;i+=example.mode==='down'?-1:1;memory.i=i;
-      push(example.mode==='down'?'i--;':'i++;','Update i',`Change i from ${old} to ${i}.`);
-    }
-    if(isDoWhile){push(conditionFragment,'Check condition after body',`${example.mode==='down'?`${i} >= 1`:`${i} <= ${value}`} is ${valid()?'TRUE':'FALSE'}.`,'condition');if(!valid())break;}
-  }
-  if(example.mode==='digits'){output=`Digits = ${memory.count}`;push('cout << "Digits','Print digit count',output,'output');}
-  push('return 0;','Finished','The program has finished.');return steps;
-}
-function GuidedLoopVisualizer({example,isDoWhile=false}){
-  const [input,setInput]=useState(String(example.default));const [step,setStep]=useState(0);
-  const isDigits=example.mode==='digits';
-  const valid=/^-?\d+$/.test(input.trim()) && (isDigits?Math.abs(Number(input))<=999999999:Number(input)>=1&&Number(input)<=30);
-  const steps=valid?guidedLoopSteps(example,Number(input),isDoWhile):[];
-  const current=steps[Math.min(step,steps.length-1)];const lines=example.visualCode.split('\n');
-  const completed=steps.slice(0,step+1).filter(x=>x.title==='Print number'||x.title==='Increase digit count').length;
-  return <div className="cq-cond-visual">
-    <div className="cq-cond-top"><div><span className="subject-label">GUIDED CODE VISUALIZER</span><h3>Watch the {isDoWhile?'do-while':'while'} loop execute</h3><p>Enter a value, then follow each highlighted statement.</p></div><span className="cq-cond-live">Interactive example</span></div>
-    <div className="cq-cond-inputs"><div className="cq-cond-input-heading"><span>✦</span><strong>ENTER INPUT</strong></div><div className="cq-cond-fields"><label className="cq-cond-input"><span>{example.label}</span><input type="number" value={input} onChange={e=>{setInput(e.target.value);setStep(0)}}/></label></div></div>
-    {!valid?<p className="cq-cond-warning">{isDigits?'Enter an integer up to 9 digits.':'Enter a whole number from 1 to 30.'}</p>:<>
-      <div className="cq-cond-progress"><div><strong>Execution progress · {completed} iteration{completed===1?'':'s'} completed</strong><span>Step {step+1} of {steps.length}</span></div><div className="cq-cond-track"><div style={{width:`${100*(step+1)/steps.length}%`}}/></div></div>
-      <div className="cq-cond-grid"><div className="cq-cond-editor"><div className="cq-cond-editor-head"><span className="cq-cond-editor-dot"/> main.cpp <small>C++</small></div><div className="cq-cond-lines">{lines.map((line,i)=><div key={i} className={'cq-cond-line '+(i+1===current.line?'cq-cond-line-active':'')}><span className="cq-cond-number">{i+1}</span><code>{line||' '}</code>{i+1===current.line&&<span className="cq-cond-pointer">← executing</span>}</div>)}</div></div>
-      <div className="cq-cond-details"><div className={'cq-cond-operation cq-cond-'+current.kind}><span className="cq-cond-eyebrow">CURRENT STEP</span><h4>{current.title}</h4><p>{current.detail}</p></div><div className="cq-cond-memory"><span className="cq-cond-eyebrow">VARIABLES IN MEMORY</span><div className="cq-cond-memory-grid">{Object.entries(current.memory).map(([name,value])=><div className="cq-cond-memory-cell" key={name}><small>{name}</small><strong>{String(value)}</strong></div>)}</div></div><div className="cq-cond-console"><div className="cq-cond-console-title"><span>●</span> Console output</div><pre>{`Input (${example.var}): ${input}\n`+(current.output||'(No output yet)')+(current.kind==='output'?'':'\n[Trace] '+current.detail)}</pre></div></div></div>
-      <div className="cq-cond-controls"><button type="button" disabled={step===0} onClick={()=>setStep(x=>x-1)}>← Previous</button><button type="button" onClick={()=>setStep(0)}>↻ Reset</button><button type="button" className="cq-cond-next" disabled={step===steps.length-1} onClick={()=>setStep(x=>x+1)}>Next step →</button></div>
-    </>}
-    <p className="cq-cond-disclaimer">Guided simulation, not a live C++ compiler. The teaching example uses fixed values; this visualizer simulates cin.</p>
-  </div>;
-}
-function LoopLearningCard({example,isDoWhile=false}){
- return <section className="lesson-card intro-section cq-new-topic"><span className="subject-label">{isDoWhile ? "DO-WHILE LOOP PROGRAM" : "WHILE LOOP PROGRAM"}</span><h2>{example.title}</h2><p><strong>Question:</strong> {example.question}</p><h3>Complete C++ Code</h3><pre className="cq-topic-code"><code>{example.code}</code></pre><h3>Expected Output</h3><div className="cq-cond-static-output"><div>OUTPUT</div><pre>{example.output}</pre></div><p><strong>Explanation:</strong> {example.explanation}</p><GuidedLoopVisualizer example={example} isDoWhile={isDoWhile}/></section>;
-}
+
+
+
+
 
 const upgradedLoopSpecs = [
   {kind:'for',title:'Print Numbers from 1 to 6',mode:'up',start:1,end:6},
@@ -896,7 +465,7 @@ function ConditionsLesson({onQuiz}) {
       <h3>1. C++ code — fixed example values</h3><p>The variables already contain values, so you can understand the example without typing input.</p><pre className="cq-topic-code"><code>{example.code}</code></pre>
       <h3>2. Output</h3><div className="cq-cond-static-output"><div>● <span>Program output</span></div><pre>{example.output}</pre></div>
       <h3>3. Step-by-step explanation</h3><ol className="cq-cond-explain">{example.explanation.map((line,i)=><li key={i}>{line}</li>)}</ol>
-      <h3>4. Interactive code visualizer</h3><ConditionsCodeVisualizer example={example} index={index}/>
+      <h3>4. Interactive code visualizer</h3><ConditionsCodeVisualizer key={index} example={example} index={index}/>
     </section>)}
     <ConditionsCommonMistakes/>
     <section className="lesson-card intro-section intro-quiz-section cq-new-topic"><span className="subject-label">09 · KNOWLEDGE CHECK</span><h2>Test Your Understanding</h2><p>Apply what you learned about decisions and branching.</p><button className="primary-button" onClick={onQuiz}>Start Quiz →</button></section>
@@ -917,7 +486,6 @@ const debuggingExamples={
 };
 function DebuggingPractice({topic}){
  const [choice,setChoice]=useState(null),[checked,setChecked]=useState(false);
- useEffect(()=>{setChoice(null);setChecked(false)},[topic]);
  const task=debuggingExamples[topic];if(!task)return null;
  return <section className="lesson-card cq-debug"><span className="subject-label">PRACTICE · FIND THE BUG</span><h2>Can You Spot the Mistake?</h2><pre className="cq-topic-code"><code>{task.code}</code></pre><p>{task.question}</p><div className="cq-debug-options">{task.options.map((opt,i)=><label key={i} className={'cq-debug-option '+(choice===i?'selected':'')}><input type="radio" name={'debug-'+topic} disabled={checked} checked={choice===i} onChange={()=>setChoice(i)}/>{opt}</label>)}</div>{checked?<div className="cq-debug-feedback"><strong>{choice===task.answer?'✓ You found it!':'Review the fix below'}</strong><p>{task.why}</p><pre className="cq-topic-code"><code>{task.fix}</code></pre><button className="back-button" onClick={()=>{setChoice(null);setChecked(false)}}>Try Again</button></div>:<button className="primary-button" disabled={choice===null} onClick={()=>setChecked(true)}>Check Answer</button>}</section>
 }
@@ -927,10 +495,11 @@ function readProgress(){try{const p=JSON.parse(localStorage.getItem('codequest-c
 
 function App() {
   const [progress, setProgress] = useState(readProgress);
-  useEffect(()=>{try{localStorage.setItem("codequest-cpp-progress-v1",JSON.stringify(progress))}catch{}},[progress]);
+  useEffect(()=>{try{localStorage.setItem("codequest-cpp-progress-v1",JSON.stringify(progress))}catch{/* Storage may be unavailable; keep in-memory progress. */}},[progress]);
   const recordQuiz=()=>{const correct=quizQuestions.filter(isQuizAnswerCorrect).length;const misses=quizQuestions.filter(q=>!isQuizAnswerCorrect(q)).map(q=>q.id);setProgress(prev=>({...prev,completed:[...new Set([...prev.completed,activeCppLesson])],attempts:{...prev.attempts,[activeCppLesson]:[...(prev.attempts[activeCppLesson]||[]),{score:correct,total:quizQuestions.length,date:new Date().toISOString()}].slice(-20)},incorrect:{...prev.incorrect,[activeCppLesson]:misses}}));setQuizSubmitted(true);setReviewAnswers(false)};
   const [showLearning, setShowLearning] = useState(false);
   const [showDSA, setShowDSA] = useState(false);
+  const [extraCourse, setExtraCourse] = useState(null);
   const [showProgramming, setShowProgramming] = useState(false);
   const [showCPlusPlus, setShowCPlusPlus] = useState(false);
   const [showJava, setShowJava] = useState(false);
@@ -1209,7 +778,6 @@ function FunctionCodeVisualizer({index}) {
   const [step,setStep]=useState(0);
   const editorRef=useRef(null);
   const activeRef=useRef(null);
-  useEffect(()=>{setInputs(defaults[index]);setStep(0)},[index]);
   const valid=Object.values(inputs).every(value=>value!==''&&Number.isFinite(Number(value))&&Number.isInteger(Number(value))&&Math.abs(Number(value))<=100);
   const steps=valid?buildFunctionSteps(index,inputs):[];
   const current=steps[Math.min(step,steps.length-1)];
@@ -1293,7 +861,7 @@ int main() {
       <pre className="cq-topic-code"><code>{ex.code}</code></pre><h3>Output</h3>
       <div className="cq-cond-static-output"><div>OUTPUT</div><pre>{ex.output}</pre></div>
       <p><strong>Explanation:</strong> {ex.explanation}</p><h3>Interactive Code Visualizer</h3>
-      <FunctionCodeVisualizer index={index}/>
+      <FunctionCodeVisualizer key={index} index={index}/>
     </section>)}
     <section className="lesson-card intro-section intro-quiz-section cq-new-topic"><span className="subject-label">KNOWLEDGE CHECK</span><h2>Functions Quiz</h2><p>Test what you learned with 10 questions. Select one or multiple answers as instructed, then review explanations.</p><button className="primary-button" onClick={onQuiz}>Start Quiz →</button></section>
   </>;
@@ -4357,7 +3925,9 @@ const quizScore = quizQuestions.filter(isQuizAnswerCorrect).length;
   return (
     <div className="app">
 
-   {showJava ? (
+   {extraCourse ? (
+    <StudyCourse key={extraCourse} title={extraCourse === 'Python' ? 'Python Fundamentals' : extraCourse} lessons={extraCourse === 'Python' ? pythonLessons : coreCourses[extraCourse]} language={extraCourse === 'Python' ? 'python' : 'text'} onBack={() => setExtraCourse(null)} backLabel={extraCourse === 'Python' ? 'Back to Languages' : 'Back to Subjects'} />
+   ) : showJava ? (
   <JavaFundamentals
     onBack={() => {
       setShowJava(false);
@@ -4796,8 +4366,8 @@ float percentage = 87.5f;`}</code></pre>
                 <p>{extraLessons[activeCppLesson].challenge}</p>
                 <details className="cq-topic-reveal"><summary>Show explanation</summary><p>{({variables:"age is 18, so cout prints 18.",datatypes:"3 + 2.5 produces 5.5 because a floating-point value participates.",operators:"8 > 5 is true; cout prints 1 by default for true.",conditions:"75 is below 90 but at least 60, so B prints.",loops:"The loop repeats four times, printing Hi four times.",functions:"doubleIt(7) returns 14.",arrays:"nums[1] is the second value, 4.",strings:"word[1] is the second character, a.",pointers:"p points to x, so *p prints 9.",stl:"push_back adds a third element; size() prints 3."})[activeCppLesson]}</p></details>
               </section>
-              <ExecutionVisualizer topic={activeCppLesson} />
-              <DebuggingPractice topic={activeCppLesson} />
+              <ExecutionVisualizer key={activeCppLesson} topic={activeCppLesson} />
+              <DebuggingPractice key={activeCppLesson} topic={activeCppLesson} />
               <section className="lesson-card intro-section cq-new-topic">
                 <span className="subject-label">06 · BEGINNER MISTAKES</span>
                 <h2>What to Watch Out For</h2>
@@ -5345,8 +4915,8 @@ int main() {
         Python through simple practical examples.
       </p>
 
-      <button className="subject-button disabled" disabled>
-        Coming Soon
+      <button className="subject-button" onClick={() => setExtraCourse("Python")}>
+        Start Learning →
       </button>
 
     </div>
@@ -5490,7 +5060,7 @@ int main() {
 
                   <div className="subject-meta">
                     <span>
-                      Coming after Programming
+                      23 DSA Modules
                     </span>
                   </div>
 
@@ -5528,14 +5098,15 @@ int main() {
 
                   <div className="subject-meta">
                     <span>
-                      Coming Soon
+                      10 Topics
                     </span>
                   </div>
 
                   <button
-                    className="subject-button disabled"
+                    className="subject-button"
+                    onClick={() => setExtraCourse("OOP")}
                   >
-                    Coming Soon
+                    Start Learning →
                   </button>
 
                 </div>
@@ -5570,14 +5141,15 @@ int main() {
 
                   <div className="subject-meta">
                     <span>
-                      Coming Soon
+                      12 Topics
                     </span>
                   </div>
 
                   <button
-                    className="subject-button disabled"
+                    className="subject-button"
+                    onClick={() => setExtraCourse("DBMS")}
                   >
-                    Coming Soon
+                    Start Learning →
                   </button>
 
                 </div>
@@ -5612,14 +5184,15 @@ int main() {
 
                   <div className="subject-meta">
                     <span>
-                      Coming Soon
+                      10 Topics
                     </span>
                   </div>
 
                   <button
-                    className="subject-button disabled"
+                    className="subject-button"
+                    onClick={() => setExtraCourse("Operating Systems")}
                   >
-                    Coming Soon
+                    Start Learning →
                   </button>
 
                 </div>
@@ -5654,14 +5227,15 @@ int main() {
 
                   <div className="subject-meta">
                     <span>
-                      Coming Soon
+                      11 Topics
                     </span>
                   </div>
 
                   <button
-                    className="subject-button disabled"
+                    className="subject-button"
+                    onClick={() => setExtraCourse("Computer Networks")}
                   >
-                    Coming Soon
+                    Start Learning →
                   </button>
 
                 </div>
@@ -5776,7 +5350,7 @@ int main() {
                   </button>
 
 
-                  <button className="secondary-button">
+                  <button className="secondary-button" onClick={() => setShowLearning(true)}>
                     Explore Subjects
                   </button>
 
