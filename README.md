@@ -155,6 +155,15 @@ http://localhost:5173/
 
 An offline application snapshot is also available in `preview/index.html`. This snapshot does not automatically reflect subsequent source-code changes.
 
+### GitHub Pages
+
+[Open CODE QUEST](https://suryaprabhathreddy.github.io/CODE-QUEST/)
+
+Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
+Each push to `main` runs the [deployment workflow](.github/workflows/pages.yml), which builds the app with Vite and publishes only `dist/`. The repository's root `index.html` requires Vite to compile the JSX.
+
+Run `npm run build` followed by `npm run preview` to test the production site locally at `http://localhost:4173/CODE-QUEST/`.
+
 ---
 
 ## Project Structure
